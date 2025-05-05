@@ -1,0 +1,24 @@
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <!-- Increased width to two-thirds -->
+      <div class="column is-two-thirds">
+        <div class="box">
+          <h2 class="title is-4 has-text-centered">New Post</h2>
+
+          <%= simple_form_for @post do |f| %>
+            <%= f.input :title, label: 'Title', input_html: { class: 'input'} %>
+
+            <%= f.input :content, as: :text, label: 'Content', input_html: { class: 'textarea', rows: 6 } %>
+
+            <div class="field is-grouped is-justify-content-center mt-4">
+              <div class="control">
+                <%= f.button :submit,  class: 'button is-primary' %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Articles" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="https://tse4.mm.bing.net/th/id/OIP.jhTdvF018e7NtygOg__FeQHaHa?rs=1&pid=ImgDetMain" type="image/png">
+    <link rel="icon" href="https://tse4.mm.bing.net/th/id/OIP.jhTdvF018e7NtygOg__FeQHaHa?rs=1&pid=ImgDetMain" type="image/svg+xml">
+   
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+
+    
+    <!-- Bulma CSS via CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+  </head>
+
+  <body>
+    
+    <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+     
+    
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+    
+      <div id="navbarMenu" class="navbar-menu">
+        <div class="navbar-start">
+          
+          
+          
+          <%= link_to "New Post", new_post_path, class: "navbar-item" %>
+          <%= link_to "All Posts", posts_path, class: "navbar-item" %>
+          <!-- Add more links as needed -->
+        </div>
+    
+        
+      </div>
+    </nav>
+    
+
+      
+    <%= yield %>
+  </body>
+</html>
